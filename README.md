@@ -121,11 +121,11 @@ display currency is chosen.
 Per API call: input tokens, output tokens, cache reads, and cache writes (5-minute and 1-hour TTL
 billed at their own rates), plus web searches. Prices are USD per million tokens and live in the
 `PRICES` table at the top of `moneysaved.py`. Models are matched by longest prefix, so a new dated
-model id still gets its family's price. The flip side is that a point release such as Opus 5.5 also
+model id still gets its family's price. The flip side is that a point release such as Opus 5.6 also
 gets its family's price (Opus 5) until it has its own row, so add one when a new version appears.
-Unknown models are counted as zero and reported. Calls that ran in fast mode (Claude Code's `/fast`,
-Fable 5.2, Mythos 5.2, Opus 5.5, Opus 5 and Opus 4.8 only) are priced at the fast-mode rates, with
-the cache multipliers on top. Haiku 5.5 is priced by prompt length: a call whose prompt (input, cache reads and cache writes)
+Unknown models are counted as zero and reported. Calls that ran in fast mode (Claude Code's `/fast`:
+Fable 5.2, Mythos 5.2, Opus 5.5 and Opus 5, and Opus 4.8 until 30 November 2026) are priced at the
+fast-mode rates, with the cache multipliers on top. Haiku 5.5 is priced by prompt length: a call whose prompt (input, cache reads and cache writes)
 is over 100,000 tokens pays $0.50 / $2.50 per million instead of $0.10 / $0.50, on all its tokens.
 
 Cache reads dominate Claude Code usage, so the cache rates matter more than the headline

@@ -72,8 +72,8 @@ DEFAULT_CONFIG = {
 # Anthropic API list prices, USD per million tokens:
 # (input, output, cache read, cache write 5-minute TTL, cache write 1-hour TTL)
 # Matched by longest prefix, so "claude-opus-4-8" beats "claude-opus-4". A point release such as
-# claude-opus-5-5 silently takes its family's price ("claude-opus-5") unless it has its own row.
-# Checked against platform.claude.com/docs/en/about-claude/pricing on 2026-11-12.
+# claude-opus-5-6 silently takes its family's price ("claude-opus-5") unless it has its own row.
+# Checked against platform.claude.com/docs/en/about-claude/pricing on 2026-12-22.
 PRICES = [
     ("claude-fable-5-2", (8.0, 40.0, 0.20, 10.0, 16.0)),
     ("claude-mythos-5-2", (8.0, 40.0, 0.20, 10.0, 16.0)),
@@ -81,6 +81,7 @@ PRICES = [
     ("claude-mythos-5-1", (10.0, 50.0, 0.25, 12.50, 20.0)),
     ("claude-fable-5", (10.0, 50.0, 1.00, 12.50, 20.0)),
     ("claude-mythos-5", (10.0, 50.0, 1.00, 12.50, 20.0)),
+    ("claude-opus-5-6", (4.0, 20.0, 0.20, 5.00, 8.0)),
     ("claude-opus-5-5", (4.0, 20.0, 0.20, 5.00, 8.0)),
     ("claude-opus-5", (5.0, 25.0, 0.50, 6.25, 10.0)),
     ("claude-opus-4-8", (5.0, 25.0, 0.50, 6.25, 10.0)),
@@ -89,6 +90,7 @@ PRICES = [
     ("claude-opus-4-5", (5.0, 25.0, 0.50, 6.25, 10.0)),
     ("claude-opus-4-1", (15.0, 75.0, 1.50, 18.75, 30.0)),
     ("claude-opus-4", (15.0, 75.0, 1.50, 18.75, 30.0)),
+    ("claude-sonnet-5-6", (2.0, 10.0, 0.10, 2.50, 4.0)),
     ("claude-sonnet-5-5", (2.0, 10.0, 0.10, 2.50, 4.0)),
     ("claude-sonnet-5", (2.0, 10.0, 0.20, 2.50, 4.0)),
     ("claude-sonnet-4", (3.0, 15.0, 0.30, 3.75, 6.0)),
@@ -100,12 +102,15 @@ PRICES = [
     ("claude-3-5-haiku", (0.8, 4.0, 0.08, 1.00, 1.6)),
     ("claude-3-haiku", (0.25, 1.25, 0.03, 0.30, 0.5)),
 ]
-# Fast mode (Claude Code's /fast) runs Fable 5.2, Mythos 5.2, Opus 5.5, Opus 5 and Opus 4.8 at
-# premium rates; the cache multipliers stack on top. Other models ignore the setting and bill at the
-# standard rates above.
+# Fast mode (Claude Code's /fast) runs Fable 5.2, Mythos 5.2, Opus 5.5 and Opus 5 at premium rates;
+# the cache multipliers stack on top. Other models ignore the setting and bill at the standard rates
+# above. Opus 4.8 lost fast mode on 2026-11-30; its row stays for calls made before then. Opus 5.6 has
+# fast mode only on Google Cloud, not the Claude API; its row stops a fast call from taking the
+# Opus 5 rate by prefix.
 FAST_PRICES = [
     ("claude-fable-5-2", (16.0, 80.0, 0.40, 20.0, 32.0)),
     ("claude-mythos-5-2", (16.0, 80.0, 0.40, 20.0, 32.0)),
+    ("claude-opus-5-6", (8.0, 40.0, 0.40, 10.0, 16.0)),
     ("claude-opus-5-5", (8.0, 40.0, 0.40, 10.0, 16.0)),
     ("claude-opus-5", (10.0, 50.0, 1.00, 12.50, 20.0)),
     ("claude-opus-4-8", (10.0, 50.0, 1.00, 12.50, 20.0)),
